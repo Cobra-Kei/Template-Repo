@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: mr-compress-bot
+    env: docker
+    plan: 12c-24g
+    healthCheckPath: /
+    # Avoid a Git push automatically killing a long 4K encode. Deploy manually when idle.
+    autoDeployTrigger: off
+    # Render can still send SIGTERM during deploy/maintenance; keep the longest supported grace period.
+    maxShutdownDelaySeconds: 300
+    disk:
+      name: encode-work
+      mountPath: /app/storage
+      sizeGB: 10
+    envVars:
+      - key: API_HASH
+        value: '764cb1c8d044fd73dfd61e363594d0ed'
+      - key: APP_ID
+        value: '29357686'
+      - key: BOT_TOKEN
+        value: '8285154553:AAEbeGdI_1M4_LNbsj0gN4yrqRNzv6Yji3A'
+      - key: OWNER_ID
+        value: '1442857853'
+      - key: ADMINS
+        value: '1442857853'
+      - key: ALLOWED_GROUPS
+        value: '-1002371406563'
+      - key: BOT_WORKERS
+        value: '20'
+      - key: PORT
+        value: '10000'
+      - key: DB_NAME
+        value: 'Cluster0'
+      - key: DB_URI
+        value: 'mongodb+srv://gp100:Sk100@cluster0.vb5ytpm.mongodb.net/?appName=Cluster0'
+      - key: USER_SESSION
+        value: ''
+      - key: LARGE_UPLOAD_THRESHOLD
+        value: '1992294400'
+      - key: PRESERVE_SUBTITLES
+        value: 'false'
+      - key: WORK_DIR
+        value: '/app/storage/jobs'
+      - key: TASK_COOLDOWN_SECONDS
+        value: '5'
+      - key: MIN_FREE_DISK_MB
+        value: '512'
+      - key: SPLIT_THRESHOLD_BYTES
+        value: '1990000000'

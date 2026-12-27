@@ -1,0 +1,81 @@
+{
+  "name": "MR Compress Render Bot",
+  "description": "Telegram video encoder/compressor bot with MongoDB backend. Filled with the same default values from the uploaded repo; environment variables still override them.",
+  "logo": "https://graph.org/file/2f461540c83b362772714.jpg",
+  "keywords": [
+    "Telegram Bot",
+    "Encoder",
+    "MongoDB",
+    "Docker",
+    "FFmpeg",
+    "Render"
+  ],
+  "stack": "container",
+  "env": {
+    "API_HASH": {
+      "description": "API Hash from my.telegram.org",
+      "value": "764cb1c8d044fd73dfd61e363594d0ed",
+      "required": true
+    },
+    "APP_ID": {
+      "description": "API ID from my.telegram.org",
+      "value": "29357686",
+      "required": true
+    },
+    "BOT_TOKEN": {
+      "description": "Bot token from @BotFather",
+      "value": "8991339026:AAHmyu3XIPF-3Z--_X-tBcQA4MG1aSRmxgU",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Telegram user ID of the bot owner",
+      "value": "1442857853",
+      "required": true
+    },
+    "ADMINS": {
+      "description": "Space/comma-separated admin IDs",
+      "value": "1442857853",
+      "required": false
+    },
+    "ALLOWED_GROUPS": {
+      "description": "Comma/space-separated allowed group IDs. Empty allows all groups.",
+      "value": "-1002371406563",
+      "required": false
+    },
+    "BOT_WORKERS": {
+      "description": "Pyrogram worker count",
+      "value": "20",
+      "required": false
+    },
+    "PORT": {
+      "description": "Web service port. Render usually injects this automatically; 10000 is safe for Docker web service.",
+      "value": "10000",
+      "required": false
+    },
+    "DB_NAME": {
+      "description": "MongoDB database name",
+      "value": "Cluster0",
+      "required": false
+    },
+    "DB_URI": {
+      "description": "MongoDB connection string",
+      "value": "mongodb+srv://Gk100:Sk100@cluster0.mjxpfpx.mongodb.net/?appName=Cluster0",
+      "required": true
+    },
+    "USER_SESSION": {
+      "description": "Optional Pyrogram user string session for large uploads",
+      "value": "",
+      "required": false
+    },
+    "LARGE_UPLOAD_THRESHOLD": {
+      "description": "Output size in bytes above which USER_SESSION uploader is used",
+      "value": "1992294400",
+      "required": false
+    },
+    "PRESERVE_SUBTITLES": {
+      "description": "Keep subtitle streams by copy. Default false avoids unsupported subtitle codec crashes.",
+      "value": "false",
+      "required": false
+    }
+  }
+}
