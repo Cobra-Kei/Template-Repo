@@ -6,12 +6,12 @@ from logging.handlers import RotatingFileHandler
 
 DEFAULT_API_HASH = '764cb1c8d044fd73dfd61e363594d0ed'
 DEFAULT_APP_ID = '29357686'
-DEFAULT_BOT_TOKEN = '8991339026:AAHmyu3XIPF-3Z--_X-tBcQA4MG1aSRmxgU'
+DEFAULT_BOT_TOKEN = ''
 DEFAULT_OWNER_ID = '1442857853'
 DEFAULT_ADMINS = '1442857853'
-DEFAULT_ALLOWED_GROUPS = '-1002371406563'
-DEFAULT_DB_NAME = 'Cluster0'
-DEFAULT_DB_URI = 'mongodb+srv://sk100:sk100@cluster0.yxxaqop.mongodb.net/?retryWrites=true&w=majority'
+DEFAULT_ALLOWED_GROUPS = '-'
+DEFAULT_DB_NAME = ''
+DEFAULT_DB_URI = ''
 
 
 def _get_str(name: str, default: str = "") -> str:
